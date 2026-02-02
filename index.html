@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>WhatsApp UI</title>
+    <style>
+      * {
+        box-sizing: border-box;
+        font-family: Arial, sans-serif;
+      }
+
+      body {
+        margin: 0;
+        height: 100vh;
+        display: flex;
+        background: #f0f2f5;
+      }
+
+      .sidebar {
+        width: 30%;
+        background: #ffffff;
+        border-right: 1px solid #ddd;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .top {
+        height: 60px;
+        padding: 0 15px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border-bottom: 1px solid #ddd;
+      }
+
+      .plus {
+        font-size: 24px;
+        cursor: pointer;
+        user-select: none;
+      }
+
+      .chat-list {
+        flex: 1;
+        overflow-y: auto;
+      }
+
+      .chat {
+        display: flex;
+        align-items: center;
+        padding: 12px 15px;
+        cursor: pointer;
+      }
+
+      .chat:hover {
+        background: #f5f5f5;
+      }
+
+      .avatar {
+        width: 45px;
+        height: 45px;
+        border-radius: 50%;
+        background: #ccc;
+        margin-right: 12px;
+      }
+
+      .chat-info {
+        flex: 1;
+      }
+
+      .chat-name {
+        font-weight: bold;
+        font-size: 14px;
+      }
+
+      .chat-msg {
+        font-size: 13px;
+        color: #666;
+      }
+
+      .time {
+        font-size: 12px;
+        color: #999;
+      }
+
+      .menu {
+        position: absolute;
+        top: 65px;
+        left: 200px;
+        background: white;
+        border-radius: 8px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        width: 200px;
+        display: none;
+        flex-direction: column;
+        overflow: hidden;
+        z-index: 10;
+      }
+
+      .menu div {
+        padding: 12px 15px;
+        cursor: pointer;
+      }
+
+      .menu div:hover {
+        background: #f5f5f5;
+      }
+
+      /* RIGHT PANEL */
+      .content {
+        width: 70%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .placeholder {
+        background: white;
+        padding: 40px;
+        border-radius: 12px;
+        text-align: center;
+        width: 420px;
+      }
+
+      .placeholder img {
+        width: 150px;
+        margin-bottom: 20px;
+      }
+
+      .download {
+        padding: 10px 25px;
+        background: #25d366;
+        border: none;
+        color: white;
+        border-radius: 20px;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="sidebar">
+      <div class="top">
+        <strong>WhatsApp</strong>
+        <div class="plus" id="plusBtn">＋</div>
+      </div>
+
+      <div class="chat-list">
+        <div class="chat">
+          <div class="avatar"></div>
+          <div class="chat-info">
+            <div class="chat-name">сигма сигма бой</div>
+            <div class="chat-msg">Каш❤️❤️</div>
+          </div>
+          <div class="time">07:05</div>
+        </div>
+
+        <div class="chat">
+          <div class="avatar"></div>
+          <div class="chat-info">
+            <div class="chat-name">Моя кара кыз ❤️</div>
+            <div class="chat-msg">🤣🤣🤣</div>
+          </div>
+          <div class="time">01:36</div>
+        </div>
+
+        <div class="chat">
+          <div class="avatar"></div>
+          <div class="chat-info">
+            <div class="chat-name">Жаннатым 🤍</div>
+            <div class="chat-msg">👍 реакция</div>
+          </div>
+          <div class="time">00:01</div>
+        </div>
+
+        <div class="chat">
+          <div class="avatar"></div>
+          <div class="chat-info">
+            <div class="chat-name">Dilya birthday 🎉</div>
+            <div class="chat-msg">Білімім дейді</div>
+          </div>
+          <div class="time">Yesterday</div>
+        </div>
+
+        <div class="chat">
+          <div class="avatar"></div>
+          <div class="chat-info">
+            <div class="chat-name">Медина 🌸</div>
+            <div class="chat-msg">Ок, кейін жазам</div>
+          </div>
+          <div class="time">Saturday</div>
+        </div>
+
+        <div class="chat">
+          <div class="avatar"></div>
+          <div class="chat-info">
+            <div class="chat-name">Инкар апке</div>
+            <div class="chat-msg">❤️ реакция</div>
+          </div>
+          <div class="time">Saturday</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu" id="menu">
+      <div>New group</div>
+      <div>Starred messages</div>
+      <div>Select chats</div>
+      <div>Mark all as read</div>
+      <div>App lock</div>
+      <div>Log out</div>
+    </div>
+
+    <div class="content">
+      <div class="placeholder">
+        <h2>Download WhatsApp for Windows</h2>
+        <p>Make calls, share your screen and get a faster experience.</p>
+        <button class="download">Download</button>
+      </div>
+    </div>
+
+    <script>
+      const plus = document.getElementById("plusBtn");
+      const menu = document.getElementById("menu");
+
+      plus.addEventListener("click", () => {
+        menu.style.display = menu.style.display === "flex" ? "none" : "flex";
+      });
+
+      document.addEventListener("click", (e) => {
+        if (!plus.contains(e.target) && !menu.contains(e.target)) {
+          menu.style.display = "none";
+        }
+      });
+    </script>
+  </body>
+</html>
